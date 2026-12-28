@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url=/">
+  <title>Redirecting…</title>
+  <script>
+    (function () {
+      var routes = {"creator-tools-hub":"https://creator-tools-hub.apps.grok.bot/","family-screen-guide":"https://family-screen-guide.apps.grok.bot/","creator-tools-store":"https://creator-tools-store.pages.dev/","tool-finder":"https://creator-tools-store.pages.dev/tool-finder/","parent-tech-guide":"https://sentrypc-landing.pages.dev/","sentrypc":"https://sentrypc.7eer.net/c/3920658/200311/3022","wp-funnels":"https://warriorplus.com/o2/a/ks59sdw/0","brand-aid":"https://warriorplus.com/o2/a/g381t6q/0","crowdworks":"https://warriorplus.com/o2/a/dzxjmkk/0","100-free-hosting":"https://warriorplus.com/o2/a/qdm9n5r/0","copy-catalyser":"https://warriorplus.com/o2/a/r63m3sj/0","emails-made-easy":"https://warriorplus.com/o2/a/xsxlldt/0"};
+
+      function withSearch(dest, search) {
+        if (!search || search === "?") return dest;
+        var query = search.charAt(0) === "?" ? search.slice(1) : search;
+        if (!query) return dest;
+        return dest + (dest.indexOf("?") === -1 ? "?" : "&") + query;
+      }
+
+      function slugFromPath(pathname) {
+        var path = pathname || "/";
+        try { path = decodeURIComponent(path); } catch (e) {}
+        path = path.replace(/\/index\.html$/i, "");
+        var parts = path.split("/").filter(Boolean);
+        if (parts.length !== 1) return "";
+        return parts[0].toLowerCase();
+      }
+
+      var slug = slugFromPath(window.location.pathname);
+      var dest = (slug && routes[slug]) ? routes[slug] : "/";
+      dest = withSearch(dest, window.location.search);
+
+      var meta = document.querySelector('meta[http-equiv="refresh"]');
+      if (meta) meta.setAttribute("content", "0; url=" + dest);
+      window.location.replace(dest);
+    })();
+  </script>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; line-height: 1.5; color: #1a1a1a; }
+    a { color: #0b57d0; }
+  </style>
+</head>
+<body>
+  <p>Redirecting… <a id="fallback" href="/">Continue to the link directory</a>.</p>
+  <script>
+    (function () {
+      var routes = {"creator-tools-hub":"https://creator-tools-hub.apps.grok.bot/","family-screen-guide":"https://family-screen-guide.apps.grok.bot/","creator-tools-store":"https://creator-tools-store.pages.dev/","tool-finder":"https://creator-tools-store.pages.dev/tool-finder/","parent-tech-guide":"https://sentrypc-landing.pages.dev/","sentrypc":"https://sentrypc.7eer.net/c/3920658/200311/3022","wp-funnels":"https://warriorplus.com/o2/a/ks59sdw/0","brand-aid":"https://warriorplus.com/o2/a/g381t6q/0","crowdworks":"https://warriorplus.com/o2/a/dzxjmkk/0","100-free-hosting":"https://warriorplus.com/o2/a/qdm9n5r/0","copy-catalyser":"https://warriorplus.com/o2/a/r63m3sj/0","emails-made-easy":"https://warriorplus.com/o2/a/xsxlldt/0"};
+      var path = window.location.pathname || "/";
+      try { path = decodeURIComponent(path); } catch (e) {}
+      path = path.replace(/\/index\.html$/i, "");
+      var parts = path.split("/").filter(Boolean);
+      var slug = parts.length === 1 ? parts[0].toLowerCase() : "";
+      var dest = (slug && routes[slug]) ? routes[slug] : "/";
+      var search = window.location.search;
+      if (search && search.length > 1) {
+        dest += (dest.indexOf("?") === -1 ? "?" : "&") + search.slice(1);
+      }
+      var link = document.getElementById("fallback");
+      if (link) {
+        link.href = dest;
+        link.rel = dest === "/" || dest.indexOf("/?") === 0 ? "" : "sponsored noopener noreferrer";
+      }
+    })();
+  </script>
+</body>
+</html>
