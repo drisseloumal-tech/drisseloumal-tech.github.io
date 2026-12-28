@@ -1,0 +1,50 @@
+{
+  "site": {
+    "name": "Zakaria",
+    "title": "Zakaria — Links",
+    "tagline": "Verified hubs and featured offers",
+    "disclosure": "Reader-supported: links may earn a commission at no extra cost to you."
+  },
+  "routes": {
+    "creator-tools-hub": {
+      "title": "Creator Tools Hub",
+      "url": "https://creator-tools-hub.apps.grok.bot/",
+      "group": "hubs"
+    },
+    "family-screen-guide": {
+      "title": "Family Screen Guide",
+      "url": "https://family-screen-guide.apps.grok.bot/",
+      "group": "hubs"
+    },
+    "creator-tools-store": {
+      "title": "Creator Tools Store",
+      "url": "https://creator-tools-store.pages.dev/",
+      "group": "hubs"
+    },
+    "tool-finder": {
+      "title": "Tool Finder",
+      "url": "https://creator-tools-store.pages.dev/tool-finder/",
+      "group": "hubs"
+    },
+    "parent-tech-guide": {
+      "title": "Parent Tech Guide",
+      "url": "https://sentrypc-landing.pages.dev/",
+      "group": "hubs"
+    },
+    "sentrypc": {
+      "title": "SentryPC",
+      "url": "https://sentrypc.7eer.net/c/3920658/200311/3022",
+      "group": "offers"
+    },
+    "wp-funnels": {
+      "title": "WP Funnels",
+      "url": "https://warriorplus.com/o2/a/ks59sdw/0",
+      "group": "offers"
+    },
+    "copy-catalyser": {
+      "title": "Copy Catalyser",
+      "url": "https://warriorplus.com/o2/a/r63m3sj/0",
+      "group": "offers"
+    }
+  }
+}
