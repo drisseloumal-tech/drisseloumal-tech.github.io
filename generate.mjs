@@ -3,7 +3,7 @@
  * Generate static GitHub Pages files from links.json.
  * Add a route to links.json, then run: node generate.mjs
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -277,6 +277,8 @@ if (!data.routes || typeof data.routes !== "object") {
 await writeFile(join(root, "index.html"), indexPage(data));
 await writeFile(join(root, "404.html"), notFoundPage(data));
 
+const keep = new Set(Object.keys(data.routes));
+
 for (const [slug, route] of Object.entries(data.routes)) {
   if (!route || typeof route.url !== "string") {
     throw new Error(`Route "${slug}" is missing a url`);
@@ -286,4 +288,15 @@ for (const [slug, route] of Object.entries(data.routes)) {
   await writeFile(join(dir, "index.html"), redirectPage(slug, route));
 }
 
-console.log(`Generated index.html, 404.html, and ${Object.keys(data.routes).length} redirect pages.`);
+for (const entry of await readdir(root, { withFileTypes: true })) {
+  if (!entry.isDirectory() || entry.name.startsWith(".") || keep.has(entry.name)) {
+    continue;
+  }
+  const dir = join(root, entry.name);
+  const files = await readdir(dir);
+  if (files.length === 1 && files[0] === "index.html") {
+    await rm(dir, { recursive: true });
+  }
+}
+
+console.log(`Generated index.html, 404.html, and ${keep.size} redirect pages.`);
